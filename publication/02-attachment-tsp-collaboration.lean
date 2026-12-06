@@ -315,7 +315,7 @@ def LueckenHypothese : Prop :=
 * `02-greedy-tsp.py` (nächster Nachbar): schnell, aber nicht exakt. Formal: ein konkretes
   Gegenbeispiel mit vier Städten auf einer Geraden (Greedy 16, Optimum 14).
 * `03-compare-tsp.py` (mehrere Greedy-Starts) und der Vakuumierungsalgorithmus werden in
-  `tsp_simulationen.py` untersucht (dort auch die gefundenen Programmfehler).
+  `tsp-simulationen.py` untersucht (dort auch die gefundenen Programmfehler).
 -/
 
 section Algorithmen
@@ -619,7 +619,7 @@ Matching M' die Bögen zu einem einzigen Kreis (Mäander). Dann bilden alle Punk
 einen Kreis aus Einheitskanten, und jede andere Rundreise ist länger (Sätze unten): Die
 eindeutige optimale Tour induziert oberhalb der Linie genau M. Für k = 4 und k = 6 sind
 alle 2 + 5 Instanzen hier durch Rechnung im Kern geprüft (`decide +kernel`); für k ≤ 14
-(625 Matchings) zusätzlich mit `tsp_forschungsfragen.py`. Das Prinzip „Gitter-TSP hat
+(625 Matchings) zusätzlich mit `tsp-forschungsfragen.py`. Das Prinzip „Gitter-TSP hat
 Länge n genau dann, wenn der Gittergraph hamiltonsch ist“ stammt aus den
 NP-Schwere-Beweisen für Gittergraphen (Itai, Papadimitriou, Szwarcfiter 1982). -/
 
@@ -897,7 +897,7 @@ theorem le_l1Weg : ∀ l : List (ℤ × ℤ), wegLaenge l ≤ ((l1Weg l : ℤ) :
 noncomputable def rundLaenge (c : List (ℤ × ℤ)) : ℝ := wegLaenge (c ++ c.take 1)
 
 /-- Münchs Vakuum-Tour im Gitterstern: Winkelreihenfolge um den Sogpunkt (0, 0)
-    (berechnet mit `tsp_forschungsfragen.py`, Abschnitt 5). -/
+    (berechnet mit `tsp-forschungsfragen.py`, Abschnitt 5). -/
 def vakuumStern : List (ℤ × ℤ) :=
   [(-2, -1), (-10, -10), (-1, -2), (0, -10), (1, -2), (10, -10), (2, -1), (10, 0),
     (2, 1), (10, 10), (1, 2), (0, 10), (-1, 2), (-10, 10), (-2, 1), (-10, 0)]
